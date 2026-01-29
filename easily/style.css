@@ -1,0 +1,398 @@
+:root {
+    --bg-color: #050510;
+    --accent-color: #00f2ff;
+    --secondary-accent: #bc13fe;
+    --text-color: #ffffff;
+    --glass-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+    --font-main: 'Outfit', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.background-globes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.globe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: floating 8s infinite alternate ease-in-out;
+}
+
+.globe-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--accent-color);
+    top: -100px;
+    left: -100px;
+}
+
+.globe-2 {
+    width: 600px;
+    height: 600px;
+    background: var(--secondary-accent);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 4s;
+}
+
+.globe-3 {
+    width: 300px;
+    height: 300px;
+    background: #ff0055;
+    top: 30%;
+    left: 60%;
+    opacity: 0.3;
+    animation-delay: 2s;
+}
+
+@keyframes floating {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(40px, 60px);
+    }
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+section {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    opacity: 0;
+    pointer-events: none;
+}
+
+section.active-section {
+    opacity: 1;
+    pointer-events: all;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+section.hidden-section {
+    transform: translate(-50%, -60%) scale(0.8) rotateX(10deg);
+    opacity: 0;
+}
+
+h1 {
+    font-size: 5rem;
+    margin: 0;
+    background: linear-gradient(135deg, var(--accent-color), #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin: 10px 0 40px;
+    font-weight: 300;
+}
+
+/* Button Group Vertical Stack */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    /* Vertically stacked */
+    align-items: center;
+    /* Centered */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.glass-btn {
+    background: var(--glass-grad);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 18px 50px;
+    font-size: 1.3rem;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: var(--font-main);
+    position: relative;
+    overflow: hidden;
+    width: 250px;
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px var(--accent-color);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 30px;
+    cursor: pointer;
+    text-decoration: underline;
+    width: auto;
+}
+
+.form-container {
+    background: rgba(20, 20, 35, 0.6);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input-group input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+/* Diet Plan Tables */
+.glass-card {
+    background: transparent;
+    border: none;
+    max-height: 60vh;
+    overflow-y: auto;
+    text-align: left;
+    padding-right: 15px;
+}
+
+.glass-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.glass-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.header-item {
+    background: rgba(20, 20, 35, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.label {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-right: 5px;
+}
+
+.value {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Vertical Layout for Meal Tables */
+.meals-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 80px;
+    /* Space for tooltip to show above first item */
+}
+
+.meal-table {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    /* overflow: hidden; REMOVED to allow tooltips */
+    transition: transform 0.3s;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.meal-table:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    /* Bring to front on hover */
+}
+
+.meal-header {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meal-name {
+    color: var(--secondary-accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Styled Clock Badge */
+.meal-clock {
+    background: var(--accent-color);
+    color: #000;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.meal-body {
+    padding: 25px;
+}
+
+/* Food Cont & Tooltip */
+.plan-food-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.plan-food {
+    font-size: 1.2rem;
+    color: #fff;
+    transition: color 0.3s;
+    font-weight: 300;
+}
+
+.plan-food:hover {
+    color: var(--accent-color);
+}
+
+.food-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    bottom: 120%;
+    /* Moved up slightly */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(8, 8, 16, 0.98);
+    border: 2px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 15px;
+    width: 260px;
+    /* Wider */
+    z-index: 9999;
+    /* Max Z-index */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 1);
+    transition: all 0.2s ease-out;
+    pointer-events: none;
+    text-align: left;
+}
+
+.plan-food-container:hover .food-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-15px);
+}
+
+.tt-row {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    color: #eee;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 2px;
+}
+
+.tt-row:last-of-type {
+    border-bottom: none;
+}
+
+.tt-row strong {
+    color: var(--accent-color);
+    display: inline-block;
+    width: 40px;
+}
+
+.tt-desc {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 10px;
+    font-style: italic;
+    line-height: 1.4;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+}
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.3s;
+}
+
+.delay-2 {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
